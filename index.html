@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irum Imtiaz — Cybersecurity Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    :root {
+      --bg:        #08090f;
+      --surface:   #0f1117;
+      --card:      #141720;
+      --card-hov:  #181c26;
+      --border:    rgba(255,255,255,0.07);
+      --border-hov:rgba(255,255,255,0.14);
+      --accent:    #3b82f6;
+      --accent-dim:rgba(59,130,246,0.12);
+      --green:     #10b981;
+      --green-dim: rgba(16,185,129,0.1);
+      --amber:     #f59e0b;
+      --text:      #cbd5e1;
+      --text-muted:#64748b;
+      --heading:   #f1f5f9;
+      --mono:      'JetBrains Mono', monospace;
+      --sans:      'Inter', sans-serif;
+      --radius:    10px;
+      --transition:0.2s ease;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #1e2d4a; border-radius: 4px; }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ── Layout ── */
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 7rem 0; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 60px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8,9,15,0.85);
+      backdrop-filter: blur(16px);
+      display: flex; align-items: center;
+    }
+
+    .nav-inner {
+      max-width: 1060px; margin: 0 auto; padding: 0 2rem;
+      width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.88rem; font-weight: 500;
+      color: var(--heading);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-logo .dot { color: var(--accent); }
+
+    .nav-links {
+      display: flex; gap: 0.25rem;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 500;
+      color: var(--text-muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      transition: color var(--transition), background var(--transition);
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links a:hover { color: var(--heading); background: rgba(255,255,255,0.05); }
+
+    /* ── Section headers ── */
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem; font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: 2rem; font-weight: 700;
+      color: var(--heading); line-height: 1.2;
+      margin-bottom: 3rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, var(--border), transparent);
+      margin: 0 0 3rem;
+    }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding-top: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-noise {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(59,130,246,0.1) 0%, transparent 60%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 680px; text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    .hero-status {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
+      color: var(--green); letter-spacing: 1px; text-transform: uppercase;
+      background: var(--green-dim);
+      border: 1px solid rgba(16,185,129,0.2);
+      border-radius: 999px; padding: 5px 14px;
+      margin-bottom: 2rem;
+    }
+
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green);
+      animation: blink 2.4s ease-in-out infinite;
+    }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.25} }
+
+    .hero-name {
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 800; color: var(--heading);
+      letter-spacing: -1.5px; line-height: 1.05;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-role {
+      font-family: var(--mono);
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      color: var(--text-muted); font-weight: 400;
+      letter-spacing: 0.5px; margin-bottom: 1.5rem;
+    }
+
+    .hero-role .sep { color: var(--accent); margin: 0 8px; }
+
+    .hero-bio {
+      font-size: 1rem; color: var(--text-muted);
+      line-height: 1.85; max-width: 520px; margin: 0 auto 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; font-weight: 600;
+      padding: 0.65rem 1.5rem; border-radius: var(--radius);
+      border: 1px solid transparent;
+      transition: all var(--transition); cursor: pointer;
+      letter-spacing: 0.2px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+      border-color: #2563eb;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(59,130,246,0.3);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      color: var(--heading);
+      border-color: var(--border-hov);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .hero-meta {
+      display: flex; justify-content: center; gap: 3rem;
+      flex-wrap: wrap; margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item { text-align: center; }
+
+    .meta-value {
+      font-size: 1.6rem; font-weight: 800;
+      color: var(--heading); letter-spacing: -0.5px;
+    }
+
+    .meta-label {
+      font-size: 0.72rem; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 1.5px;
+      margin-top: 2px;
+    }
+
+    /* ── Two-col layout for About ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .prose p {
+      color: var(--text-muted); font-size: 0.95rem;
+      line-height: 1.9; margin-bottom: 1rem;
+    }
+
+    .prose strong { color: var(--heading); font-weight: 600; }
+
+    .info-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+    }
+
+    .info-block + .info-block { margin-top: 1rem; }
+
+    .info-block-title {
+      font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
+      color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;
+      margin-bottom: 0.9rem;
+    }
+
+    .contact-row {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.85rem; color: var(--text-muted);
+      padding: 0.35rem 0;
+    }
+
+    .contact-row .icon { font-size: 0.9rem; width: 20px; flex-shrink: 0; }
+    .contact-row a:hover { color: var(--accent); }
+
+    /* ── Chips / Tags ── */
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .chip {
+      font-size: 0.73rem; font-weight: 500;
+      padding: 3px 10px; border-radius: 5px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.03);
+      letter-spacing: 0.3px;
+    }
+
+    .chip.blue  { color: #60a5fa; border-color: rgba(96,165,250,0.2); background: rgba(96,165,250,0.06); }
+    .chip.green { color: #34d399; border-color: rgba(52,211,153,0.2); background: rgba(52,211,153,0.06); }
+    .chip.amber { color: #fbbf24; border-color: rgba(251,191,36,0.2);  background: rgba(251,191,36,0.06); }
+    .chip.purple{ color: #a78bfa; border-color: rgba(167,139,250,0.2); background: rgba(167,139,250,0.06); }
+
+    /* ── Experience ── */
+    #experience { background: var(--surface); }
+
+    .timeline { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .exp-card:hover { border-color: var(--border-hov); background: var(--card-hov); }
+
+    .exp-top {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 1rem;
+      margin-bottom: 0.25rem; flex-wrap: wrap;
+    }
+
+    .exp-title { font-size: 1rem; font-weight: 700; color: var(--heading); }
+
+    .exp-company {
+      font-size: 0.85rem; font-weight: 500;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+
+    .exp-date {
+      font-family: var(--mono); font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 5px; padding: 3px 10px;
+      white-space: nowrap; flex-shrink: 0;
+    }
+
+    .exp-bullets { display: flex; flex-direction: column; gap: 0.45rem; }
+
+    .exp-bullets li {
+      font-size: 0.875rem; color: var(--text-muted);
+      padding-left: 1.1rem; position: relative;
+      line-height: 1.65;
+    }
+
+    .exp-bullets li::before {
+      content: '–';
+      position: absolute; left: 0;
+      color: var(--accent); font-weight: 700;
+    }
+
+    /* ── Education ── */
+    .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem;
+      transition: border-color var(--transition);
+    }
+
+    .edu-card:hover { border-color: var(--border-hov); }
+
+    .edu-badge {
+      display: inline-flex;
+      font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
+      color: var(--accent); letter-spacing: 1px; text-transform: uppercase;
+      background: var(--accent-dim); border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 4px; padding: 2px 8px; margin-bottom: 1rem;
+    }
+
+    .edu-degree { font-size: 1.05rem; font-weight: 700; color: var(--heading); margin-bottom: 0.25rem; }
+    .edu-school { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+
+    .edu-score {
+      font-family: var(--mono); font-size: 1.1rem; font-weight: 700;
+      color: var(--green);
+    }
+
+    .edu-score-label { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* ── Projects ── */
+    #projects { background: var(--surface); }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.25rem; }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem;
+      display: flex; flex-direction: column;
+      transition: border-color var(--transition), transform var(--transition), background var(--transition);
+    }
+
+    .project-card:hover {
+      border-color: rgba(59,130,246,0.35);
+      background: var(--card-hov);
+      transform: translateY(-3px);
+    }
+
+    .project-num {
+      font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
+      color: var(--accent); letter-spacing: 1px; margin-bottom: 1rem;
+    }
+
+    .project-name {
+      font-size: 1rem; font-weight: 700; color: var(--heading);
+      margin-bottom: 0.75rem; line-height: 1.3;
+    }
+
+    .project-desc {
+      font-size: 0.875rem; color: var(--text-muted);
+      line-height: 1.75; flex: 1; margin-bottom: 1.25rem;
+    }
+
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.25rem; }
+
+    .project-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--mono); font-size: 0.76rem; font-weight: 500;
+      color: var(--accent);
+      transition: gap var(--transition);
+      margin-top: auto;
+    }
+
+    .project-link:hover { gap: 10px; }
+
+    /* ── Certifications ── */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .cert-row {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1rem 1.25rem;
+      transition: border-color var(--transition);
+    }
+
+    .cert-row:hover { border-color: var(--border-hov); }
+
+    .cert-icon-wrap {
+      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.05rem;
+    }
+
+    .cert-name { font-size: 0.855rem; font-weight: 600; color: var(--heading); line-height: 1.3; }
+    .cert-issuer { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+    .thm-badge {
+      display: inline-flex; align-items: center;
+      font-family: var(--mono); font-size: 0.62rem; font-weight: 600;
+      color: #fbbf24; letter-spacing: 0.5px;
+      background: rgba(251,191,36,0.1);
+      border: 1px solid rgba(251,191,36,0.25);
+      border-radius: 4px; padding: 1px 6px;
+      vertical-align: middle; margin-left: 6px;
+    }
+
+    /* ── Skills ── */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .skill-group {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.4rem;
+    }
+
+    .skill-group-title {
+      font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
+      color: var(--accent); text-transform: uppercase; letter-spacing: 2px;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-list { display: flex; flex-direction: column; gap: 0.45rem; }
+
+    .skill-item {
+      font-size: 0.855rem; color: var(--text-muted);
+      padding-left: 0.9rem; position: relative;
+    }
+
+    .skill-item::before { content: '·'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+    /* ── Leadership ── */
+    #leadership { background: var(--surface); }
+
+    .leadership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+
+    .leadership-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem;
+      transition: border-color var(--transition);
+    }
+
+    .leadership-card:hover { border-color: var(--border-hov); }
+
+    .leadership-role { font-size: 1rem; font-weight: 700; color: var(--heading); margin-bottom: 0.2rem; }
+    .leadership-org { font-size: 0.82rem; color: var(--accent); margin-bottom: 0.85rem; font-weight: 500; }
+    .leadership-desc { font-size: 0.875rem; color: var(--text-muted); line-height: 1.75; }
+
+    /* ── Contact ── */
+    #contact { padding-bottom: 5rem; }
+
+    .contact-wrap {
+      max-width: 640px; margin: 0 auto; text-align: center;
+    }
+
+    .contact-wrap p {
+      font-size: 0.95rem; color: var(--text-muted);
+      line-height: 1.85; margin-bottom: 2.5rem;
+    }
+
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem;
+    }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 0.9rem 1.25rem;
+      transition: border-color var(--transition), background var(--transition);
+      text-align: left;
+    }
+
+    .contact-item:hover { border-color: var(--border-hov); background: var(--card-hov); }
+
+    .contact-item-icon { font-size: 1rem; flex-shrink: 0; }
+
+    .contact-item-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+    .contact-item-val { font-size: 0.855rem; font-weight: 600; color: var(--heading); margin-top: 1px; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 2rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+      font-size: 0.78rem; color: var(--text-muted);
+      max-width: 1060px; margin: 0 auto;
+    }
+
+    .footer-mono { font-family: var(--mono); color: var(--accent); }
+
+    /* ── Blog cards ── */
+    .blog-card {
+      display: flex; flex-direction: column; gap: 0.4rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.4rem;
+      transition: border-color var(--transition), transform var(--transition), background var(--transition);
+      text-decoration: none;
+    }
+
+    .blog-card:hover { border-color: var(--border-hov); background: var(--card-hov); transform: translateY(-3px); }
+
+    .blog-tag {
+      font-family: var(--mono); font-size: 0.66rem; font-weight: 600;
+      color: var(--accent); text-transform: uppercase; letter-spacing: 1.5px;
+      margin-bottom: 0.25rem;
+    }
+
+    .blog-title { font-size: 0.92rem; font-weight: 700; color: var(--heading); line-height: 1.4; }
+
+    .blog-meta { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; margin-top: 0.25rem; flex: 1; }
+
+    .blog-date { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); margin-top: 0.75rem; }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .two-col { grid-template-columns: 1fr; }
+      .skills-layout { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      section { padding: 5rem 0; }
+    }
+
+    @media (max-width: 520px) {
+      .skills-layout { grid-template-columns: 1fr; }
+      .hero-meta { gap: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ Navigation ═══ -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">irum<span class="dot">.</span>imtiaz</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══ Hero ═══ -->
+<section id="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-content">
+
+    <div class="hero-status">
+      <span class="status-dot"></span>
+      Open to opportunities
+    </div>
+
+    <h1 class="hero-name">Irum Imtiaz</h1>
+
+    <p class="hero-role">
+      Cybersecurity Analyst
+      <span class="sep">/</span>
+      Penetration Tester
+      <span class="sep">/</span>
+      Digital Forensics
+    </p>
+
+    <p class="hero-bio">
+      Cybersecurity professional specializing in penetration testing, digital forensics, and mobile security — with proven experience across enterprise infrastructure, IoT environments, and red team simulations.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      <a href="https://github.com/iuy-z" target="_blank" class="btn btn-ghost">GitHub</a>
+    </div>
+
+    <div class="hero-meta">
+      <div class="meta-item">
+        <div class="meta-value">3.83</div>
+        <div class="meta-label">CGPA / 4.0</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-value">7+</div>
+        <div class="meta-label">Certifications</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-value">8</div>
+        <div class="meta-label">Key Projects</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-value">Top 1%</div>
+        <div class="meta-label">TryHackMe</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ About ═══ -->
+<section id="about">
+  <div class="container">
+    <p class="section-eyebrow reveal">About</p>
+    <h2 class="section-title reveal">Profile</h2>
+
+    <div class="two-col reveal">
+      <div class="prose">
+        <p>
+          Cybersecurity professional with a strong academic foundation — <strong>BS Cybersecurity</strong> at COMSATS University Islamabad (CGPA 3.83/4.0) — and practical industry exposure spanning offensive security, digital forensics, and mobile security research.
+        </p>
+        <p>
+          At <strong>NECOP (National Electronics Complex of Pakistan)</strong>, I performed authorized penetration tests across enterprise infrastructure including routers, switches, IP cameras, biometric systems, and workstations, contributing directly to security posture assessments and remediation reporting.
+        </p>
+        <p>
+          My project work spans automated Android vulnerability detection with ML-based exploit prediction, full red team simulations, 20+ hands-on digital forensics investigations, and CTF-ranked performance — placing in the <strong>top 1% on TryHackMe</strong>.
+        </p>
+      </div>
+
+      <div>
+        <div class="info-block">
+          <div class="info-block-title">Specializations</div>
+          <div class="chip-group">
+            <span class="chip blue">Penetration Testing</span>
+            <span class="chip green">Digital Forensics</span>
+            <span class="chip blue">Network Security</span>
+            <span class="chip amber">IoT Security</span>
+            <span class="chip purple">Android Security</span>
+            <span class="chip green">Threat Intelligence</span>
+            <span class="chip amber">Memory Forensics</span>
+            <span class="chip purple">Red Teaming</span>
+          </div>
+        </div>
+
+        <div class="info-block" style="margin-top:1rem;">
+          <div class="info-block-title">Links</div>
+          <div class="contact-row">
+            <span class="icon">✉️</span>
+            <a href="mailto:irumimtiaz175@gmail.com">irumimtiaz175@gmail.com</a>
+          </div>
+          <div class="contact-row">
+            <span class="icon">🔗</span>
+            <a href="https://www.linkedin.com/in/irum-imtiaz" target="_blank">linkedin.com/in/irum-imtiaz</a>
+          </div>
+          <div class="contact-row">
+            <span class="icon">🐙</span>
+            <a href="https://github.com/iuy-z" target="_blank">github.com/iuy-z</a>
+          </div>
+          <div class="contact-row">
+            <span class="icon">✍️</span>
+            <a href="https://medium.com/@kiwi10" target="_blank">medium.com/@kiwi10</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Experience ═══ -->
+<section id="experience">
+  <div class="container">
+    <p class="section-eyebrow reveal">Experience</p>
+    <h2 class="section-title reveal">Professional Background</h2>
+
+    <div class="timeline">
+
+      <div class="exp-card reveal">
+        <div class="exp-top">
+          <div>
+            <div class="exp-title">Penetration Testing Intern</div>
+            <div class="exp-company">Information Security Lab · NECOP — National Electronics Complex of Pakistan</div>
+          </div>
+          <span class="exp-date">Jul 2025 – Sep 2025</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Performed network reconnaissance, service enumeration, and vulnerability assessments across enterprise and IoT environments</li>
+          <li>Conducted authorized penetration testing on routers, switches, IP cameras, biometric devices, and workstations</li>
+          <li>Documented security findings and provided strategic recommendations for risk mitigation and posture enhancement</li>
+        </ul>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-top">
+          <div>
+            <div class="exp-title">Assistant Lecturer — Computer Science</div>
+            <div class="exp-company">IMCG — Islamabad Model College for Girls</div>
+          </div>
+          <span class="exp-date">Sep 2022 – Nov 2022</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Instructed 9th and 10th-grade students in computer science fundamentals under Federal Board curriculum</li>
+          <li>Developed lessons covering computer systems, programming basics, and problem-solving methodologies</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Education ═══ -->
+<section id="education">
+  <div class="container">
+    <p class="section-eyebrow reveal">Education</p>
+    <h2 class="section-title reveal">Academic Background</h2>
+
+    <div class="edu-grid">
+
+      <div class="edu-card reveal">
+        <span class="edu-badge">Undergraduate</span>
+        <div class="edu-degree">Bachelor of Science — Cyber Security</div>
+        <div class="edu-school">COMSATS University Islamabad · Sep 2022 – Present</div>
+        <div class="edu-score">3.83 / 4.0</div>
+        <div class="edu-score-label">Cumulative GPA</div>
+      </div>
+
+      <div class="edu-card reveal">
+        <span class="edu-badge">Secondary</span>
+        <div class="edu-degree">Higher Secondary Education</div>
+        <div class="edu-school">ICG F-6/2 · Pre-Engineering · 2020 – 2022</div>
+        <div class="edu-score">84%</div>
+        <div class="edu-score-label">Overall Score</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Projects ═══ -->
+<section id="projects">
+  <div class="container">
+    <p class="section-eyebrow reveal">Projects</p>
+    <h2 class="section-title reveal">Key Work</h2>
+
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-num">01 / Android Security</div>
+        <div class="project-name">AndroX — Automated Android Offensive Security Platform</div>
+        <p class="project-desc">
+          Full-stack Android security pipeline: ADB device fingerprinting → multi-layer scanning (system, network, app, APK static) → CVE matching with weighted confidence scoring → XGBoost ML exploit prediction → LLM-powered vulnerability explanation → intent/broadcast/deep-link fuzzing → controlled PoC exploit execution → structured PDF report.
+        </p>
+        <div class="project-tags">
+          <span class="chip green">Android</span>
+          <span class="chip blue">ADB</span>
+          <span class="chip purple">XGBoost / ML</span>
+          <span class="chip amber">Fuzzing</span>
+          <span class="chip blue">CVE Matching</span>
+          <span class="chip green">LLM Analysis</span>
+          <span class="chip amber">Exploit Engine</span>
+        </div>
+        <a href="https://github.com/iuy-z/AndroX_Vulnerability_Detection_in_Android" target="_blank" class="project-link">
+          View on GitHub &#8594;
+        </a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">02 / Digital Forensics — Part I</div>
+        <div class="project-name">System, Network &amp; Windows Forensics</div>
+        <p class="project-desc">
+          Conducted 10 hands-on forensic investigations covering disk image analysis with Autopsy, network traffic forensics with Wireshark (detecting C2 traffic, DNS anomalies, and unauthorized transfers), Windows Registry examination (SAM, SYSTEM, SOFTWARE hives), Windows disk image recovery with FTK Imager, email forensics (header tracing, phishing detection), and Rhino Hunt case studies. Reconstructed full attack timelines and user activity from artifacts.
+        </p>
+        <div class="project-tags">
+          <span class="chip green">Autopsy</span>
+          <span class="chip blue">Wireshark</span>
+          <span class="chip blue">FTK Imager</span>
+          <span class="chip amber">RegRipper</span>
+          <span class="chip purple">NetworkMiner</span>
+          <span class="chip amber">Email Forensics</span>
+          <span class="chip green">Windows Registry</span>
+        </div>
+        <a href="https://github.com/iuy-z/Digital-Forensics" target="_blank" class="project-link">
+          View on GitHub &#8594;
+        </a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">03 / Digital Forensics — Part II</div>
+        <div class="project-name">Mobile, Memory &amp; Endpoint Forensics</div>
+        <p class="project-desc">
+          Executed 10 advanced forensic investigations: RAM dump analysis with Volatility to detect in-memory malware, memory forensics of password managers (LastPass, Keeper) exposing credentials and session tokens, Android forensics via ADB and Autopsy (call logs, SMS, deleted files), iPhone backup analysis, custom rooted Android emulator setup for deep-dive research, and endpoint threat hunting with Velociraptor — tracking PUPs, bots, and a two-stage RAT including persistence mechanisms and C2 exfiltration.
+        </p>
+        <div class="project-tags">
+          <span class="chip purple">Volatility</span>
+          <span class="chip green">Autopsy</span>
+          <span class="chip blue">ADB</span>
+          <span class="chip amber">Magnet AXIOM</span>
+          <span class="chip purple">Velociraptor</span>
+          <span class="chip green">Android</span>
+          <span class="chip blue">iOS</span>
+          <span class="chip amber">Memory Forensics</span>
+        </div>
+        <a href="https://github.com/iuy-z/Digital-Forensics" target="_blank" class="project-link">
+          View on GitHub &#8594;
+        </a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">05 / Windows Forensics</div>
+        <div class="project-name">Practical Windows Forensics — Attack Simulation &amp; Investigation</div>
+        <p class="project-desc">
+          End-to-end Windows forensics lab combining simulated attacks with hands-on investigation. Executed MITRE ATT&CK techniques via the Atomic Red Team framework, captured memory and disk images with integrity validation (SHA1), then performed deep artifact analysis — user accounts, program execution traces, persistence mechanisms, registry hives, and event logs — using a full professional toolchain.
+        </p>
+        <div class="project-tags">
+          <span class="chip blue">Volatility</span>
+          <span class="chip green">FTK Imager</span>
+          <span class="chip amber">RegRipper</span>
+          <span class="chip purple">KAPE</span>
+          <span class="chip blue">Sysmon</span>
+          <span class="chip green">MITRE ATT&amp;CK</span>
+          <span class="chip amber">EventLog Explorer</span>
+          <span class="chip purple">PowerShell</span>
+        </div>
+        <a href="https://github.com/iuy-z/windows-forensics" target="_blank" class="project-link">
+          View on GitHub &#8594;
+        </a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">06 / Penetration Testing</div>
+        <div class="project-name">Kioptrix &amp; Windows 7 — Full Penetration Testing Lab</div>
+        <p class="project-desc">
+          Structured penetration test against two vulnerable machines in an isolated VMware lab. On Kioptrix, exploited a mod_ssl vulnerability (port 443), Samba 2.2.1a (port 139), and anonymous SMB misconfiguration. On Windows 7, exploited MS17-010 (EternalBlue) via SMBv1 to achieve remote code execution. Followed the complete methodology — reconnaissance, enumeration, exploitation, post-exploitation, and a documented report with mitigation recommendations.
+        </p>
+        <div class="project-tags">
+          <span class="chip blue">Nmap</span>
+          <span class="chip green">Metasploit</span>
+          <span class="chip amber">EternalBlue</span>
+          <span class="chip purple">Searchsploit</span>
+          <span class="chip blue">Enum4linux</span>
+          <span class="chip green">Nikto</span>
+          <span class="chip amber">SMB Exploitation</span>
+          <span class="chip purple">Kali Linux</span>
+        </div>
+        <a href="https://github.com/iuy-z/penetration-testing-of-kioptrix-vulnhub-machine-and-windows-7" target="_blank" class="project-link">
+          View on GitHub &#8594;
+        </a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">07 / Android Pentesting</div>
+        <div class="project-name">Android Application Penetration Testing — InsecureBankv2</div>
+        <p class="project-desc">
+          Comprehensive security assessment of the InsecureBankv2 Android app across static and dynamic analysis phases. Reverse engineered the APK with Apktool and JADX, uncovering hardcoded credentials and insecure AndroidManifest configurations. Exploited exported activities for authentication bypass and unprotected broadcast receivers. Used Frida and Objection for runtime instrumentation, bypassed SSL pinning, and analyzed insecure network communication — concluding with a full security report covering 7 critical vulnerabilities.
+        </p>
+        <div class="project-tags">
+          <span class="chip green">MobSF</span>
+          <span class="chip blue">Frida</span>
+          <span class="chip amber">Objection</span>
+          <span class="chip purple">JADX</span>
+          <span class="chip blue">Apktool</span>
+          <span class="chip green">ADB</span>
+          <span class="chip amber">SSL Pinning Bypass</span>
+          <span class="chip purple">Android</span>
+        </div>
+        <a href="https://github.com/iuy-z/android_pentesting" target="_blank" class="project-link">
+          View on GitHub &#8594;
+        </a>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">08 / Red Team</div>
+        <div class="project-name">StealthSim — Covert Payload Delivery via Image Steganography</div>
+        <p class="project-desc">
+          A full red team simulation covering the complete attack lifecycle across seven stages. Generated a reverse TCP Meterpreter shell using MSFVenom, concealed the payload inside an image via steganography, and delivered it through a phishing website hosted on Apache. Established a reverse shell connection on victim execution, gaining full post-exploitation access — including system enumeration and remote surveillance — all within an isolated virtual lab environment.
+        </p>
+        <div class="project-tags">
+          <span class="chip purple">Metasploit</span>
+          <span class="chip blue">MSFVenom</span>
+          <span class="chip amber">Steganography</span>
+          <span class="chip green">Reverse Shell</span>
+          <span class="chip green">Phishing</span>
+          <span class="chip purple">Meterpreter</span>
+          <span class="chip blue">Kali Linux</span>
+          <span class="chip amber">Post-Exploitation</span>
+        </div>
+        <a href="https://github.com/iuy-z/A-Red-Team-Simulation-for-Covert-Payload-Delivery-via-Image-Steganography" target="_blank" class="project-link">
+          View on GitHub &#8594;
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Certifications ═══ -->
+<section id="certifications">
+  <div class="container">
+    <p class="section-eyebrow reveal">Certifications</p>
+    <h2 class="section-title reveal">Professional Credentials</h2>
+
+    <div class="certs-grid">
+
+      <div class="cert-row reveal">
+        <div class="cert-icon-wrap">🔬</div>
+        <div>
+          <div class="cert-name">Computer &amp; Digital Forensics Masterclass PRO+</div>
+          <div class="cert-issuer">Udemy</div>
+        </div>
+      </div>
+
+      <div class="cert-row reveal">
+        <div class="cert-icon-wrap">🛡️</div>
+        <div>
+          <div class="cert-name">Ethical Hacking &amp; Penetration Testing (EHPT+)</div>
+          <div class="cert-issuer">Udemy</div>
+        </div>
+      </div>
+
+      <div class="cert-row reveal">
+        <div class="cert-icon-wrap">🦈</div>
+        <div>
+          <div class="cert-name">Wireshark Expert</div>
+          <div class="cert-issuer">LetsDefend</div>
+        </div>
+      </div>
+
+      <div class="cert-row reveal">
+        <div class="cert-icon-wrap">🏴</div>
+        <div>
+          <div class="cert-name">Cyber Security 101 <span class="thm-badge">Top 1%</span></div>
+          <div class="cert-issuer">TryHackMe</div>
+        </div>
+      </div>
+
+      <div class="cert-row reveal">
+        <div class="cert-icon-wrap">🌐</div>
+        <div>
+          <div class="cert-name">Web Fundamentals Certificate <span class="thm-badge">Top 1%</span></div>
+          <div class="cert-issuer">TryHackMe</div>
+        </div>
+      </div>
+
+      <div class="cert-row reveal">
+        <div class="cert-icon-wrap">🎯</div>
+        <div>
+          <div class="cert-name">Jr Penetration Tester <span class="thm-badge">Top 1%</span></div>
+          <div class="cert-issuer">TryHackMe</div>
+        </div>
+      </div>
+
+      <div class="cert-row reveal">
+        <div class="cert-icon-wrap">🐧</div>
+        <div>
+          <div class="cert-name">NDG Linux Unhatched</div>
+          <div class="cert-issuer">Cisco Networking Academy</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Skills ═══ -->
+<section id="skills">
+  <div class="container">
+    <p class="section-eyebrow reveal">Skills</p>
+    <h2 class="section-title reveal">Technical Expertise</h2>
+
+    <div class="skills-layout">
+
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Security &amp; Testing</div>
+        <ul class="skill-list">
+          <li class="skill-item">Vulnerability Assessment &amp; Penetration Testing</li>
+          <li class="skill-item">Network Reconnaissance &amp; Enumeration</li>
+          <li class="skill-item">Threat Intelligence</li>
+          <li class="skill-item">IoT Security Testing</li>
+          <li class="skill-item">Web Application Security</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Tools &amp; Frameworks</div>
+        <ul class="skill-list">
+          <li class="skill-item">Metasploit &amp; MSFVenom</li>
+          <li class="skill-item">Burp Suite</li>
+          <li class="skill-item">Wireshark</li>
+          <li class="skill-item">Nmap &amp; Nessus</li>
+          <li class="skill-item">FTK Imager &amp; Autopsy</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Platforms &amp; OS</div>
+        <ul class="skill-list">
+          <li class="skill-item">Kali Linux</li>
+          <li class="skill-item">Windows (Enterprise)</li>
+          <li class="skill-item">Android &amp; ADB</li>
+          <li class="skill-item">Linux CLI</li>
+          <li class="skill-item">Virtualization (VM, Emulators)</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Digital Forensics</div>
+        <ul class="skill-list">
+          <li class="skill-item">Disk &amp; Memory Analysis</li>
+          <li class="skill-item">Network Traffic Analysis</li>
+          <li class="skill-item">Artifact Extraction</li>
+          <li class="skill-item">Android Forensics</li>
+          <li class="skill-item">Chain of Custody</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Programming</div>
+        <ul class="skill-list">
+          <li class="skill-item">Python</li>
+          <li class="skill-item">Java</li>
+          <li class="skill-item">Machine Learning</li>
+          <li class="skill-item">Bash Scripting</li>
+          <li class="skill-item">Automation &amp; Tooling</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Soft Skills</div>
+        <ul class="skill-list">
+          <li class="skill-item">Technical Documentation</li>
+          <li class="skill-item">Security Report Writing</li>
+          <li class="skill-item">Teaching &amp; Mentoring</li>
+          <li class="skill-item">Public Relations</li>
+          <li class="skill-item">Team Collaboration</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Leadership ═══ -->
+<section id="leadership">
+  <div class="container">
+    <p class="section-eyebrow reveal">Leadership</p>
+    <h2 class="section-title reveal">Involvement &amp; Activities</h2>
+
+    <div class="leadership-grid">
+
+      <div class="leadership-card reveal">
+        <div class="leadership-role">Social Media Team Member</div>
+        <div class="leadership-org">Cyber Hactivators Club · COMSATS University Islamabad</div>
+        <p class="leadership-desc">Managed digital campaigns and enhanced online engagement for cybersecurity awareness initiatives, contributing to community outreach and student involvement.</p>
+      </div>
+
+      <div class="leadership-card reveal">
+        <div class="leadership-role">Public Relations Lead</div>
+        <div class="leadership-org">CodeCon CUI 2024</div>
+        <p class="leadership-desc">Coordinated public relations efforts, managed ambassador outreach, and enhanced event visibility for one of the university's flagship technology competitions.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Contact ═══ -->
+<!-- ═══ Blog ═══ -->
+<section id="blog">
+  <div class="container">
+    <p class="section-eyebrow reveal">Blog</p>
+    <h2 class="section-title reveal">Writing on Medium</h2>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;" class="reveal">
+
+      <a href="https://medium.com/@kiwi10" target="_blank" class="blog-card">
+        <div class="blog-tag">Forensics</div>
+        <div class="blog-title">PicoCTF Forensics Challenge — DISK01</div>
+        <div class="blog-meta">Forensic analysis of a .dd disk image format</div>
+        <div class="blog-date">Jul 23, 2025</div>
+      </a>
+
+      <a href="https://medium.com/@kiwi10" target="_blank" class="blog-card">
+        <div class="blog-tag">Penetration Testing</div>
+        <div class="blog-title">Kioptrix Level 1 — Exploiting mod_ssl on Port 443</div>
+        <div class="blog-meta">Gaining shell access via a known mod_ssl vulnerability</div>
+        <div class="blog-date">Jul 20, 2025</div>
+      </a>
+
+      <a href="https://medium.com/@kiwi10" target="_blank" class="blog-card">
+        <div class="blog-tag">Penetration Testing</div>
+        <div class="blog-title">Kioptrix Level 1 — Exploiting SMB Port 139 for Root</div>
+        <div class="blog-meta">Leveraging SMB misconfiguration to gain root access</div>
+        <div class="blog-date">Jul 20, 2025</div>
+      </a>
+
+      <a href="https://medium.com/@kiwi10" target="_blank" class="blog-card">
+        <div class="blog-tag">Web Security</div>
+        <div class="blog-title">SQL Injection on Metasploitable 2</div>
+        <div class="blog-meta">Hands-on SQL injection techniques in a vulnerable lab</div>
+        <div class="blog-date">Mar 21, 2025</div>
+      </a>
+
+    </div>
+
+    <div style="margin-top: 1.75rem;" class="reveal">
+      <a href="https://medium.com/@kiwi10" target="_blank" class="btn btn-ghost" style="display:inline-flex; align-items:center; gap:8px;">
+        View all articles on Medium &#8594;
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <p class="section-eyebrow reveal" style="text-align:center;">Contact</p>
+    <h2 class="section-title reveal" style="text-align:center; margin-bottom:1rem;">Get in Touch</h2>
+
+    <div class="contact-wrap reveal">
+      <p>
+        I'm actively seeking opportunities in cybersecurity — penetration testing, digital forensics, or threat analysis. Open to internships, full-time roles, and research collaborations.
+      </p>
+      <div class="contact-grid">
+        <a href="mailto:irumimtiaz175@gmail.com" class="contact-item">
+          <span class="contact-item-icon">✉️</span>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-val">irumimtiaz175@gmail.com</div>
+          </div>
+        </a>
+
+        <a href="https://www.linkedin.com/in/irum-imtiaz" target="_blank" class="contact-item">
+          <span class="contact-item-icon">🔗</span>
+          <div>
+            <div class="contact-item-label">LinkedIn</div>
+            <div class="contact-item-val">irum-imtiaz</div>
+          </div>
+        </a>
+        <a href="https://github.com/iuy-z" target="_blank" class="contact-item">
+          <span class="contact-item-icon">🐙</span>
+          <div>
+            <div class="contact-item-label">GitHub</div>
+            <div class="contact-item-val">github.com/iuy-z</div>
+          </div>
+        </a>
+        <a href="https://medium.com/@kiwi10" target="_blank" class="contact-item" style="grid-column: 1 / -1;">
+          <span class="contact-item-icon">✍️</span>
+          <div>
+            <div class="contact-item-label">Blog — Medium</div>
+            <div class="contact-item-val">medium.com/@kiwi10</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Footer ═══ -->
+<footer>
+  <span>© 2025 Irum Imtiaz</span>
+  <span class="footer-mono">cybersecurity analyst · islamabad, pk</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 70);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Active nav
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+
+  const onScroll = () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+    links.forEach(a => {
+      const active = a.getAttribute('href') === '#' + cur;
+      a.style.color = active ? 'var(--heading)' : '';
+      a.style.background = active ? 'rgba(255,255,255,0.06)' : '';
+    });
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>
+</body>
+</html>
